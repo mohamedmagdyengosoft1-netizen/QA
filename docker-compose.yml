@@ -1,0 +1,9 @@
+services:
+  engosoft-qa:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"   # only the reverse proxy (HTTPS) talks to it
+    volumes:
+      - ./data:/app/data        # database + daily backups
